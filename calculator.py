@@ -42,6 +42,8 @@ def divide(a, b):
 def power(a, b):
     """Return a raised to the power of b."""
     _validate_numeric(a, b)
+    if a == 0 and b < 0:
+        raise ValueError("Cannot divide by zero")
     return a ** b
 
 

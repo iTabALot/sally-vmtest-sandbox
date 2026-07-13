@@ -79,6 +79,8 @@ def test_negate():
 def test_new_binary_ops_type_error(func, bad_input):
     with pytest.raises(TypeError, match="Expected a numeric value"):
         func(bad_input, 1)
+    with pytest.raises(TypeError, match="Expected a numeric value"):
+        func(1, bad_input)
 
 
 @pytest.mark.parametrize("func", [absolute, negate])
@@ -144,6 +146,13 @@ def test_modulo_floats():
 def test_power_zero_base():
     assert power(0, 5) == 0
     assert power(0, 0) == 1
+
+
+def test_power_zero_base_negative_exponent_raises():
+    with pytest.raises(ValueError, match="Cannot divide by zero"):
+        power(0, -1)
+    with pytest.raises(ValueError, match="Cannot divide by zero"):
+        power(0, -5)
 
 
 def test_absolute_float():
